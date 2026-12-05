@@ -36,3 +36,17 @@ def create_test_files(media_files):
     ]
     for file in files:
         create_file_and_dir(file)
+
+
+@pytest.fixture
+def get_loaded_content(monkeypatch, media_files):
+    mock_path = media_files.get()
+    mock_return = [
+        mock_path / "Film/Film.mp4",
+        mock_path / "Show/S1E1.mp4"
+    ]
+    monkeypatch.setattr(
+        "infra.content.content_load.media_files",
+        mock_return
+    )
+    return mock_return
